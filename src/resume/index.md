@@ -33,5 +33,3 @@ Note: All aviation, aerospace, and defense projects unavailable.
 - Human Motion Control ([YouTube](https://www.youtube.com/watch?v=-Np03b2_KXs))
 - Myo SDK MATLAB MEX Wrapper ([MathWorks](https://www.mathworks.com/matlabcentral/fileexchange/55817-myo-sdk-matlab-mex-wrapper), [YouTube](https://www.youtube.com/watch?v=pPh306IgEDo))
 - Sphero API MATLAB SDK ([MathWorks](https://www.mathworks.com/matlabcentral/fileexchange/52746-sphero-api-matlab-sdk), [YouTube](https://www.youtube.com/watch?v=YohxMa_z4Ww))
-
----
