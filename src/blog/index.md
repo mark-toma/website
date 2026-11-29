@@ -6,7 +6,7 @@ permalink: /blog/
 
 # Blog
 
-Technical writings and thoughts.
+Writing on topics that interest me.
 
 ```shell
 $ sudo journalctl -u blog.service
