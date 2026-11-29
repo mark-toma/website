@@ -1,7 +1,8 @@
 ---
 layout: blog-post.html
 title: Back to Basics with Static Websites
-date: 2026-11-21
+created: 2026-11-21
+updated: 2026-11-29
 permalink: /blog/back-to-basics-with-static-websites/
 ---
 

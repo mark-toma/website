@@ -5,7 +5,14 @@ layout: base.html
 <article class="blog-post">
   <header class="blog-post-header">
     <h1>{{ title }}</h1>
-    <time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>
+    <time datetime="{{ created | htmlDateString }}">
+      {%- if updated and (updated | htmlDateString) != (created | htmlDateString) %}
+        Updated <time datetime="{{ updated | htmlDateString }}">{{ updated | readableDate }}</time>
+        </br>
+      {%- else %}
+      {%- endif %}
+        Created <time datetime="{{ created | htmlDateString }}">{{ created | readableDate }}</time>
+    </time>
   </header>
   
   {{ content | safe }}
