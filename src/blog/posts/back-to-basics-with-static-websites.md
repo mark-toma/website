@@ -138,9 +138,11 @@ The performance benefits are real. From count and overall size of files to large
 improve significantly when moving from a simple Joomla site to this static site. These numbers represent performance
 behind a CDN proxy _without_ active caching to characterize baseline performance.
 
-| Metric        | Joomla       | Static  | Gain | Factors         | | :---          | :---         | :---    | :--- |
-:---            | | Files (count) | 30           | 5       | 6    | Dependencies    | | Files (size)  | &approx;1 MB |
-<20 kB  | 50   | Fonts, images   | | LCP           | 1.2 sec      | 0.3 sec | 4    | Styling, images |
+| Metric        | Joomla       | Static  | Gain | Factors         |
+| :---          | :---         | :---    | :--- | :---            |
+| Files (count) | 30           | 5       | 6    | Dependencies    |
+| Files (size)  | &approx;1 MB | <20 kB  | 50   | Fonts, images   |
+| LCP           | 1.2 sec      | 0.3 sec | 4    | Styling, images |
 
 And the simplicity of editing content as Markdown manuscripts versioned in Git greatly simplifies the process of
 contributing content for an initiated software developer.
