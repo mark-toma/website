@@ -6,7 +6,7 @@ permalink: /blog/
 
 # Blog
 
-Technical writings and thoughts.
+Writing on topics that interest me.
 
 ```shell
 $ sudo journalctl -u blog.service
@@ -16,6 +16,6 @@ $ sudo journalctl -u blog.service
 ## Posts
 
 {% for post in collections.blog %}
-[{{ post.date | htmlDateString }}] [{{ post.data.title }}]({{ post.url | url(site.basePath) }})
+[{{ post.data.created | htmlDateString }}] [{{ post.data.title }}]({{ post.url | url(site.basePath) }})
 {% endfor %}
 

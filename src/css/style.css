@@ -403,3 +403,10 @@ li {
   }
 }
 
+table, hr {
+  margin: 0 auto 1rem auto;
+}
+
+table th, table td {
+  padding: 0.25rem 1rem;
+}
