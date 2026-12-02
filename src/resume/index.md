@@ -1,10 +1,10 @@
 ---
 layout: base.html
-title: R&eacute;sum&eacute;
+title: Résumé
 permalink: /resume/
 ---
 
-# R&eacute;sum&eacute;
+# Résumé
 
 Here's a brief summary of my professional experience.
 

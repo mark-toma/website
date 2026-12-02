@@ -20,7 +20,7 @@ mentor nuturer apprentice
 
 Most recently, I've shifted from just doing the work to creating value through developing solutions to _**emerging business needs**_. I leverage broad general skills spanning robotics R&D to aerospace & defense across the full system & product development lifecycles to **characterize** _problems_, **conceptualize** _solutions_, and then **build teams** that _**deliver**_.
 
-Check out my [digital r&eacute;sum&eacute;](/resume) for more detail!
+Check out my [digital résumé](/resume) for more detail!
 
 ## Interests
 

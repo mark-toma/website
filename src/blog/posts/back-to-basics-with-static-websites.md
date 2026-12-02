@@ -2,7 +2,7 @@
 layout: blog-post.html
 title: Back to Basics with Static Websites
 created: 2026-11-21
-updated: 2026-11-29
+updated: 2026-12-02
 permalink: /blog/back-to-basics-with-static-websites/
 ---
 
@@ -17,7 +17,7 @@ static web content after many years of experimentation with more complicated tec
 
 ### The right place to start
 
-The combination of simplicity and utility when working directly with Hypertext Markup \[Language\] (HTML) makes this a
+The combination of simplicity and utility when working directly with Hypertext Markup [Language] (HTML) makes this a
 great place to start a journey into controlling computer behavior with data. As a young teen, I got my start reading and
 transcribing lessons from [HTML for Dummies](https://www.amazon.com/dp/076450214X) which was likely purchased at [Media
 Play](https://en.wikipedia.org/wiki/Media_Play). While HTML only provides a hypertext document with its structure and
@@ -26,7 +26,7 @@ self-directed exploration even formed the initial foundation for discovering the
 Microsoft Word ahead of my formal education and need to understand this technology.
 
 Simple structured documents with default styling and behavior incrementally become more boring while the gap broadens
-between desired output and ability to realize that intent. The next reasonable step to take is toward \[Cascading\]
+between desired output and ability to realize that intent. The next reasonable step to take is toward [Cascading]
 Style Sheets (CSS) and JavaScript to visually lay out, style, and potentially modify the document. This enables
 consistent header and footer styling, background imagery, the use of lists for navigation, interactive styling (e.g.  on
 hover and/or click), and even dynamically styled scroll bars. These concepts further inform the inner workings and
@@ -69,7 +69,7 @@ this complexity that it was maintainable... at least initially. I could also do 
 plugins without writing my own components. All I had to do was browse or search for some capability, install the plugin,
 then configure the magic. One of my favorites was the [ReReplacer](https://regularlabs.com/rereplacer) (please excuse
 the use of RegEx) which allowed me to mix in reusable snippets (e.g. for things like common links and alt text for
-acronyms) by reference with some \[assumed\] unique string like `~REUSABLE_SNIPPET~`.
+acronyms) by reference with some [assumed] unique string like `~REUSABLE_SNIPPET~`.
 
 In this same period, I was also hard at work with side projects connecting existing solutions like Google Drive and
 GMail (using Google [Apps Script API](https://developers.google.com/apps-script/api/reference/rest)) to web workflows
@@ -115,7 +115,7 @@ interesting.
 > I'm more of a "121 tabs in Notepad++" (true story, in corporate life) or "write it in the `README.md`" kind of a guy.
 
 My Joomla blog posts tended to focus on plain text manuscript content with some minimal formatting and styling to
-support inclusion of rich content like images sometimes. My portfolio and r&eacute;sum&eacute; kept getting shorter as
+support inclusion of rich content like images sometimes. My portfolio and résumé kept getting shorter as
 my experience grew. Managing diffs to this changing content is just easier with plain text and a proper versioning
 system. And with all these simplifications, the site still took too long to load.
 
@@ -141,7 +141,7 @@ behind a CDN proxy _without_ active caching to characterize baseline performance
 | Metric        | Joomla       | Static  | Gain | Factors         |
 | :---          | :---         | :---    | :--- | :---            |
 | Files (count) | 30           | 5       | 6    | Dependencies    |
-| Files (size)  | &approx;1 MB | <20 kB  | 50   | Fonts, images   |
+| Files (size)  | ≈1 MB        | <20 kB  | 50   | Fonts, images   |
 | LCP           | 1.2 sec      | 0.3 sec | 4    | Styling, images |
 
 And the simplicity of editing content as Markdown manuscripts versioned in Git greatly simplifies the process of
