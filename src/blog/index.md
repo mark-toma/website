@@ -2,6 +2,7 @@
 layout: base.html
 title: Blog
 permalink: /blog/
+description: Mark's blog - Articles on static websites, web technologies, cloud infrastructure, and software engineering best practices.
 ---
 
 # Blog

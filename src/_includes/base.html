@@ -7,6 +7,14 @@
     <title>{{ title }} | {{ site.siteTitle }}{{site.siteTitleSuffix}} </title>
     <link rel="icon" href="{{ '/favicon.svg' | url(site.basePath) }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ '/css/style.css' | url(site.basePath) }}">
+    <!-- Open Graph tags for social media sharing -->
+    {% set isArticle = page.url and ('/blog/' in page.url) %}
+    <meta property="og:site_name" content="{{ site.siteTitle }}{{ site.siteTitleSuffix }}">
+    <meta property="og:title" content="{{ title }} | {{ site.siteTitle }}{{ site.siteTitleSuffix }}">
+    <meta property="og:description" content="{{ description or site.description }}">
+    <meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
+    <meta property="og:url" content="https://{{ site.siteDomain }}{{ page.url }}">
+    <meta property="og:image" content="https://{{ site.siteDomain }}/favicon.svg">
     <script>
         // Apply saved theme or system preference before page renders to avoid flash
         (function() {
@@ -42,12 +50,11 @@
         
         <footer class="footer">
             <ul class="social-links">
-                <li><a href="mailto:mark@mark-toma.com" class="social-icon" title="Email">{{ "mail" | icon | safe }}</a></li>
-                <li><a href="https://www.linkedin.com/in/mark-tomaszewski/" class="social-icon" title="LinkedIn">{{ "linkedin" | icon | safe }}</a></li>
-                <li><a href="https://github.com/mark-toma" class="social-icon" title="GitHub">{{ "github" | icon | safe }}</a></li>
-                <li><a href="https://www.youtube.com/@mark-toma/videos" class="social-icon" title="YouTube">{{ "youtube" | icon | safe }}</a></li>
+                {% for link in site.socialLinks %}
+                <li><a href="{{ link.url }}" class="social-icon" title="{{ link.name }}">{{ link.icon | icon | safe }}</a></li>
+                {% endfor %}
             </ul>
-            <p><a href="mailto:mark@mark-toma.com">mark@mark-toma.com</a></p>
+            <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
             <p>&copy; {{ site.currentYear }} {{ site.author }}. </br> All rights reserved.</p>
             <p class="version-info"><small>version: <code title="Branch: {{ git.branch }}, Hash: {{ git.hash }}, Tag: {{ git.tag or 'none' }}, Dirty: {{ git.isDirty }}">{{ git.version }}</code></small></p>
         </footer>

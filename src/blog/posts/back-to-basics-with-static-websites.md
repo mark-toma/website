@@ -4,6 +4,7 @@ title: Back to Basics with Static Websites
 created: 2026-11-21
 updated: 2026-12-02
 permalink: /blog/back-to-basics-with-static-websites/
+description: Exploring the resurgence of static site generation - why simplicity wins over complex CMSs, and how Eleventy powers modern performance-first web development.
 ---
 
 ## Boomerang Web Technology
