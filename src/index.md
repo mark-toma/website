@@ -2,7 +2,7 @@
 layout: base.html
 title: Home
 permalink: /
-description: Welcome to Mark Tomaszewski's personal website. Explore my work in software engineering, robotics, and cloud infrastructure.
+description: Welcome to my personal website! Learn about me, my career, and my latest interests.
 ---
 
 # Welcome

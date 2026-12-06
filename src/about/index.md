@@ -2,7 +2,7 @@
 layout: base.html
 title: About
 permalink: /about/
-description: Learn about Mark Tomaszewski - systems & software engineer with expertise in robotics, aerospace, and emerging technology solutions.
+description: Learn about me, Mark Tomaszewski! I'm a software & systems engineer and robot whisperer emeritus.
 ---
 
 # About

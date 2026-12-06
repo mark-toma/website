@@ -2,7 +2,7 @@
 layout: base.html
 title: Résumé
 permalink: /resume/
-description: Mark Tomaszewski's professional resume - Systems & Software Engineer with experience in aerospace, defense, robotics, and cloud infrastructure.
+description: Review my professional experience and select projects from robotics R&D to aerospace production.
 ---
 
 # Résumé
