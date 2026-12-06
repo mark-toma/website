@@ -1,7 +1,11 @@
 export default {
   siteTitle: "mark-toma",
   siteTitleSuffix: "[szewski].com",
-  siteDomain: "mark-toma.com",
+  baseDomain: process.env.SITE_DOMAIN || "mark-toma.com",
+  subdomain: process.env.SITE_SUBDOMAIN || "",
+  get siteDomain() {
+    return this.subdomain ? `${this.subdomain}.${this.baseDomain}` : this.baseDomain;
+  },
   author: "Mark Tomaszewski",
   email: "mark@mark-toma.com",
   description: "Mark Tomaszewski's personal website and blog. Software engineer exploring static websites, web technologies, and cloud infrastructure.",

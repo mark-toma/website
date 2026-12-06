@@ -4,13 +4,22 @@ export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  eleventyConfig.addPassthroughCopy("src/favicon.png");
   
   eleventyConfig.addTransform("externalLinks", (content, outputPath) => {
     if (outputPath?.endsWith(".html")) {
-      const isMarkTomaDomain = (url) => {
+      const baseDomain = process.env.SITE_DOMAIN || "mark-toma.com";
+      const subdomain = process.env.SITE_SUBDOMAIN || "";
+      const siteDomain = subdomain ? `${subdomain}.${baseDomain}` : baseDomain;
+      
+      const isSiteDomain = (url) => {
         try {
           const urlObj = new URL(url);
-          return urlObj.hostname === "mark-toma.com" || urlObj.hostname === "www.mark-toma.com";
+          const hostname = urlObj.hostname;
+          return hostname === siteDomain || 
+                 hostname === `www.${siteDomain}` ||
+                 hostname === baseDomain ||
+                 hostname === `www.${baseDomain}`;
         } catch {
           return false;
         }
@@ -20,7 +29,7 @@ export default function(eleventyConfig) {
         const isExternal = href.startsWith("http://") || href.startsWith("https://");
         const isMailto = href.startsWith("mailto:");
         
-        if (isExternal && !isMailto && !isMarkTomaDomain(href)) {
+        if (isExternal && !isMailto && !isSiteDomain(href)) {
           if (before.includes('target=') || before.includes('rel=')) {
             return match;
           }

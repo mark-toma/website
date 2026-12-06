@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark">
     <title>{{ title }} | {{ site.siteTitle }}{{site.siteTitleSuffix}} </title>
     <link rel="icon" href="{{ '/favicon.svg' | url(site.basePath) }}" type="image/svg+xml">
+    <link rel="icon" href="{{ '/favicon.png' | url(site.basePath) }}" type="image/png">
     <link rel="stylesheet" href="{{ '/css/style.css' | url(site.basePath) }}">
     <!-- Open Graph tags for social media sharing -->
     {% set isArticle = page.url and ('/blog/' in page.url) %}
@@ -14,7 +15,7 @@
     <meta property="og:description" content="{{ description or site.description }}">
     <meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
     <meta property="og:url" content="https://{{ site.siteDomain }}{{ page.url }}">
-    <meta property="og:image" content="https://{{ site.siteDomain }}/favicon.png">
+    <meta property="og:image" content="https://{{ site.siteDomain }}{{ '/assets/og-image.png' | url(site.basePath) }}">
     <script>
         // Apply saved theme or system preference before page renders to avoid flash
         (function() {
