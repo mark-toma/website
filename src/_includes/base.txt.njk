@@ -1,10 +1,13 @@
 {% set siteDomain = site.siteDomain -%}
 {%- set baseUrlPath = site.basePath -%}
+{%- set navItems = [{name: "home", url: "/" }, { name: "about", url: "/about/" }, { name: "résumé", url: "/resume/" }, { name: "blog", url: "/blog/" }] -%}
+{%- set navLabelWidth = (navItems | maxLength("name")) + 1 -%}
+{%- set socialLabelWidth = (site.socialLinks | maxLength("name")) + 1 -%}
 
 {{ title }} | {{ ansi.heading(site.siteTitle) }}{{site.siteTitleSuffix}}
 {# FIXME: Adding another line comment to make a blank line in the output #}
-{%- for navItem in [{name: "home", url: "/" }, { name: "about", url: "/about/" }, { name: "résumé", url: "/resume/" }, { name: "blog", url: "/blog/" }] %}
-{{ navItem.name }}: {{ "https://" + siteDomain + (navItem.url | url(site.basePath)) }}
+{%- for navItem in navItems %}
+{{ (navItem.name + ":") | padEnd(navLabelWidth) }} {{ "https://" + siteDomain + (navItem.url | url(site.basePath)) }}
 {%- endfor %}
 
 {{ ansi.separator() }}
@@ -12,7 +15,7 @@
 {{ ansi.separator() }}
 {# FIXME: Couldn't figure out how to make a blank line here so I made this comment; Now there's a blank line #}
 {%- for link in site.socialLinks %}
-{{ link.name }}: {{ link.url }}
+{{ (link.name + ":") | padEnd(socialLabelWidth) }} {{ link.url }}
 {%- endfor %}
 
 © {{ site.currentYear }} {{ site.author }}. All rights reserved.

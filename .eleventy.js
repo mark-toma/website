@@ -74,6 +74,19 @@ export default function(eleventyConfig) {
     return basePath.replace(/\/$/, "") + (path.startsWith("/") ? path : "/" + path);
   });
 
+  // Pads a string with trailing spaces to a given width (for aligning text columns)
+  eleventyConfig.addFilter("padEnd", (str, width) => {
+    return String(str).padEnd(width);
+  });
+
+  // Returns the length of the longest value of `key` across items in an array
+  eleventyConfig.addFilter("maxLength", (items, key) => {
+    return items.reduce((max, item) => {
+      const value = key ? item[key] : item;
+      return Math.max(max, String(value).length);
+    }, 0);
+  });
+
   // Add ANSI utilities to global data for Nunjucks templates
   eleventyConfig.addNunjucksGlobal("ansi", {
     bold,
