@@ -1,5 +1,5 @@
 import featherIcons from 'feather-icons';
-import { bold, heading, dim, separator, section } from './src/_utils/ansi.js';
+import { bold, heading, dim, separator, section, link } from './src/_utils/ansi.js';
 
 export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
@@ -93,7 +93,8 @@ export default function(eleventyConfig) {
     heading,
     dim,
     separator,
-    section
+    section,
+    link
   });
 
   eleventyConfig.addCollection("blog", (collection) => {

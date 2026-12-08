@@ -12,7 +12,7 @@
 {%- set socialLabelWidth = (site.socialLinks | maxLength("name")) + 1 -%}
 
 {%- for navItem in navItems %}
-{{ (navItem.name + ":") | padEnd(navLabelWidth) }} {{ "https://" + siteDomain + (navItem.url | url(site.basePath)) }}
+{{ (navItem.name + ":") | padEnd(navLabelWidth) }} {{ ansi.link("https://" + siteDomain + (navItem.url | url(site.basePath)), "https://" + siteDomain + (navItem.url | url(site.basePath))) }}
 {%- endfor %}
 
 {{ ansi.separator() }}
@@ -20,7 +20,7 @@
 {{ ansi.separator() }}
 {# FIXME: Couldn't figure out how to make a blank line here so I made this comment; Now there's a blank line #}
 {%- for link in site.socialLinks %}
-{{ (link.name + ":") | padEnd(socialLabelWidth) }} {{ link.url }}
+{{ (link.name + ":") | padEnd(socialLabelWidth) }} {{ ansi.link(link.url, link.url) }}
 {%- endfor %}
 
 © {{ site.currentYear }} {{ site.author }}. All rights reserved.

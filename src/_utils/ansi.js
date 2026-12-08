@@ -69,4 +69,18 @@ export function section(title, content, width = 60) {
   return `${sep}\n${titleFormatted}\n${sep}\n${content}`;
 }
 
+/**
+ * Creates an OSC 8 hyperlink for terminal emulators that support it
+ * @param {string} url - URL to link to
+ * @param {string} text - Display text for the link
+ * @returns {string} - OSC 8 hyperlink escape sequence
+ */
+export function link(url, text) {
+  if (!url || !text) return text || '';
+  // OSC 8 format: OSC 8 ; params ; URL ST text OSC 8 ; ; ST
+  const OSC = '\x1b]';
+  const ST = '\x07';
+  return `${OSC}8;;${url}${ST}${text}${OSC}8;;${ST}`;
+}
+
 export default ANSI;
