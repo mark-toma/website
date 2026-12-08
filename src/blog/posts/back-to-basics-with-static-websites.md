@@ -4,6 +4,7 @@ title: Back to Basics with Static Websites
 created: 2026-11-21
 updated: 2026-12-02
 permalink: /blog/back-to-basics-with-static-websites/
+description: A trip through time beginning and ending with static websites involving a migration of complexity.
 ---
 
 ## Boomerang Web Technology

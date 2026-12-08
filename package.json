@@ -5,11 +5,12 @@
   "main": "_site/index.html",
   "scripts": {
     "start": "serve _site",
-    "build:dev": "BASE_PATH=/website-dev npm run build",
-    "build:prod": "npm run build",
     "build": "eleventy",
+    "build:dev": "BASE_PATH=/ SITE_SUBDOMAIN=website-dev npm run build",
+    "build:prod": "BASE_PATH=/ SITE_SUBDOMAIN=\"\" npm run build",
     "dev": "eleventy --serve",
-    "deploy:dev": "scp -r _site/* mark-toma.com:~/public_html/website-dev/"
+    "deploy:dev": "npm run build:dev && scp -r _site/* mark-toma.com:~/public_html/website-dev/",
+    "deploy:prod": "npm run build:prod && scp -r _site/* mark-toma.com:~/public_html/"
   },
   "devDependencies": {
     "serve": "^14.2.0"

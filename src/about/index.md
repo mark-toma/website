@@ -2,6 +2,7 @@
 layout: base.html
 title: About
 permalink: /about/
+description: Learn about me, Mark Tomaszewski! I'm a software & systems engineer and robot whisperer emeritus.
 ---
 
 # About

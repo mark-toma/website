@@ -2,6 +2,7 @@
 layout: base.html
 title: Blog
 permalink: /blog/
+description: Explore my [we]blog! Writing on topics that interest me.
 ---
 
 # Blog

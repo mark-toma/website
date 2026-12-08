@@ -2,6 +2,7 @@
 layout: base.html
 title: Résumé
 permalink: /resume/
+description: Review my professional experience and select projects from robotics R&D to aerospace production.
 ---
 
 # Résumé
