@@ -1,4 +1,5 @@
 import featherIcons from 'feather-icons';
+import { bold, heading, dim, separator, section } from './src/_utils/ansi.js';
 
 export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
@@ -73,6 +74,15 @@ export default function(eleventyConfig) {
     return basePath.replace(/\/$/, "") + (path.startsWith("/") ? path : "/" + path);
   });
 
+  // Add ANSI utilities to global data for Nunjucks templates
+  eleventyConfig.addNunjucksGlobal("ansi", {
+    bold,
+    heading,
+    dim,
+    separator,
+    section
+  });
+
   eleventyConfig.addCollection("blog", (collection) => {
     const blog = collection
       .getFilteredByGlob("src/blog/posts/*.md")
@@ -94,6 +104,7 @@ export default function(eleventyConfig) {
       includes: "_includes"
     },
     markdownTemplateEngine: "njk",
-    htmlTemplateEngine: "njk"
+    htmlTemplateEngine: "njk",
+    templateFormats: ["html", "md", "njk", "txt"]
   };
 };
