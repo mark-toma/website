@@ -7,7 +7,7 @@
     "start": "serve _site",
     "build": "eleventy",
     "build:dev": "BASE_PATH=/ SITE_SUBDOMAIN=website-dev npm run build",
-    "build:prod": "BASE_PATH=/ npm run build",
+    "build:prod": "BASE_PATH=/ SITE_SUBDOMAIN=\"\" npm run build",
     "dev": "eleventy --serve",
     "deploy:dev": "npm run build:dev && scp -r _site/* mark-toma.com:~/public_html/website-dev/",
     "deploy:prod": "npm run build:prod && scp -r _site/* mark-toma.com:~/public_html/"
