@@ -1,11 +1,16 @@
 {% set siteDomain = site.siteDomain -%}
 {%- set baseUrlPath = site.basePath -%}
 {%- set navItems = [{name: "home", url: "/" }, { name: "about", url: "/about/" }, { name: "résumé", url: "/resume/" }, { name: "blog", url: "/blog/" }] -%}
+
+{# FIXME #}
+▖▄ ▄  ▄█▄▄▄  {{ title }}
+█ █ █  █     
+█ █ █  ▜▄▄▄  {{ ansi.heading(site.siteTitle) }}{{site.siteTitleSuffix}}
+
+{# FIXME #}
 {%- set navLabelWidth = (navItems | maxLength("name")) + 1 -%}
 {%- set socialLabelWidth = (site.socialLinks | maxLength("name")) + 1 -%}
 
-{{ title }} | {{ ansi.heading(site.siteTitle) }}{{site.siteTitleSuffix}}
-{# FIXME: Adding another line comment to make a blank line in the output #}
 {%- for navItem in navItems %}
 {{ (navItem.name + ":") | padEnd(navLabelWidth) }} {{ "https://" + siteDomain + (navItem.url | url(site.basePath)) }}
 {%- endfor %}

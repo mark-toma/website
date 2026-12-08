@@ -1,0 +1,20 @@
+
+
+
+https://en.wikipedia.org/wiki/Block_Elements
+U+2588	█	Full block
+U+2580	▀	Upper half block
+U+2584	▄	Lower half block
+U+258C	▌	Left half block
+U+2590	▐	Right half block
+U+2596	▖	Quadrant lower left
+U+2597	▗	Quadrant lower right
+U+2598	▘	Quadrant upper left
+U+259D	▝	Quadrant upper right
+U+259C	▜	Quadrant upper left and upper right and lower right
+
+
+▖▄ ▄  ▄█▄▄▄
+█ █ █  █   
+█ █ █  ▜▄▄▄
+
