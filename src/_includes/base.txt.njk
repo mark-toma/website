@@ -3,16 +3,15 @@
 {%- set navItems = [{name: "home", url: "/" }, { name: "about", url: "/about/" }, { name: "résumé", url: "/resume/" }, { name: "blog", url: "/blog/" }] -%}
 
 {# FIXME #}
-▖▄ ▄  ▄█▄▄▄  {{ title }}
-█ █ █  █     
-█ █ █  ▜▄▄▄  {{ ansi.heading(site.siteTitle) }}{{site.siteTitleSuffix}}
-
+  ▖▄ ▄  ▄█▄▄▄    {{ title }}
+  █ █ █  █       
+  █ █ █  ▜▄▄▄    {{ ansi.heading(site.siteTitle) }}{{site.siteTitleSuffix}}
 {# FIXME #}
-{%- set navLabelWidth = (navItems | maxLength("name")) + 1 -%}
-{%- set socialLabelWidth = (site.socialLinks | maxLength("name")) + 1 -%}
+{%- set navLabelWidth = (navItems | maxLength("name")) + 2 -%}
+{%- set socialLabelWidth = (site.socialLinks | maxLength("name")) + 2 -%}
 
 {%- for navItem in navItems %}
-{{ (navItem.name + ":") | padEnd(navLabelWidth) }} {{ ansi.link("https://" + siteDomain + (navItem.url | url(site.basePath)), "https://" + siteDomain + (navItem.url | url(site.basePath))) }}
+{{ (navItem.name + ":") | padEnd(navLabelWidth) }} $ curl {{ ansi.link("https://" + siteDomain + (navItem.url | url(site.basePath)), "https://" + siteDomain + (navItem.url | url(site.basePath))) }}
 {%- endfor %}
 
 {{ ansi.separator() }}
