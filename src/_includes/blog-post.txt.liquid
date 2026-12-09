@@ -1,0 +1,21 @@
+---
+layout: base.txt.liquid
+---
+{%- assign post = entry.page.data -%}
+{%- assign created = post.created | htmlDateString -%}
+{%- if post.updated -%}
+{%- assign updated = post.updated | htmlDateString -%}
+{%- endif -%}
+{{ post.title | underline | bold }}
+{% if updated and updated != created -%}
+Updated {{ post.updated | readableDate }}
+{% endif -%}
+Created {{ post.created | readableDate }}
+
+{{ content | strip }}
+
+{{ "" | hr }}
+
+{% include "txt/post-nav.liquid", label: "prev post:", text: post.previousPost.data.title, path: post.previousPost.url, fallback: "this is the first post" -%}
+{% include "txt/post-nav.liquid", label: "next post:", text: post.nextPost.data.title, path: post.nextPost.url, fallback: "this is the last post" -%}
+{% include "txt/post-nav.liquid", label: "all posts:", text: "Blog", path: "/blog/" %}

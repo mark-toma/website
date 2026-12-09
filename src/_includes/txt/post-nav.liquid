@@ -1,0 +1,7 @@
+{%- if path -%}
+{%- assign url = path | absUrl: site -%}
+{{ label | padEnd: 11 }}{{ text | link: url }}
+{{ "" | padEnd: 11 }}$ curl {{ url | link: url }}
+{% else -%}
+{{ label | padEnd: 11 }}{{ fallback | dim }}
+{% endif -%}

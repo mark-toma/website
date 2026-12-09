@@ -1,0 +1,10 @@
+---
+pagination:
+  data: collections.txtPages
+  size: 1
+  alias: entry
+  addAllPagesToCollections: false
+eleventyExcludeFromCollections: true
+permalink: "{{ entry.page.url }}{{ entry.variant.file }}"
+---
+{{ entry | txtBody: site }}
