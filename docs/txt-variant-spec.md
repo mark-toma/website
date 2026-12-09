@@ -12,9 +12,9 @@ webserver decides between the HTML and TXT variant. Both variants are generated 
 
 | Topic | Decision |
 | :--- | :--- |
-| Conversion | Render each page's HTML (`item.content`) to ANSI using `htmlparser2`. |
+| Conversion | Render each page's HTML (`templateContent`) to ANSI using `htmlparser2`. |
 | Wrapping | `wrap-ansi`, 80 columns. |
-| Links | Prose links are OSC 8 hyperlinks only. Navigation and footer links also show the visible URL. |
+| Links | Prose links are OSC 8 hyperlinks only. Navigation, footer and list-item links also show the `curl` command or visible URL. |
 | Plain (no-ANSI) variant | Deferred. Design must allow adding it later (see [Extensibility](#extensibility)). |
 | Apache | Documentation snippet only (`docs/apache.md`). Nothing Apache-related is deployed from this repo. |
 | `.eleventy.js` split | Not done. TXT code is packaged as an Eleventy plugin in `lib/txt/`. |
@@ -29,7 +29,8 @@ webserver decides between the HTML and TXT variant. Both variants are generated 
 
 ## Non-goals
 
-- Changing existing HTML layouts, front matter, content or data. HTML output must remain byte-identical.
+- Changing existing HTML layouts, front matter, content or data. HTML output must remain byte-identical, with one
+  deliberate exception: the blog index post list (see [Implementation notes](#implementation-notes)).
 - Splitting `.eleventy.js` into modules.
 - Shipping or deploying Apache configuration.
 - The plain (no-ANSI) variant.
@@ -73,8 +74,10 @@ the TXT files from the already-rendered pages.
      (`txtLayout()`), defaulting to `base.txt.liquid`.
 3. **TXT layouts** are Liquid, which does not HTML-escape output (Nunjucks would turn `&` into `&amp;`, and has no
    `autoescape` tag; Eleventy enables escaping globally and it cannot be disabled per template).
-   - They call `hr`, `bold`, `underline`, `link` and the `nav-line` and `banner` includes, with the converted body in
+   - They call `hr`, `bold`, `underline`, `link` and the `banner` and `nav-line` includes, with the converted body in
      the middle.
+   - Banner: ASCII logo, page title, and the site title as an OSC 8 link home. The title is prefixed with the
+     subdomain (`website-dev.`) when `SITE_SUBDOMAIN` is set.
    - Footer: social links, copyright and `git.version`.
    - `blog-post.txt.liquid` adds title, created/updated dates and prev/next/all-posts navigation. Each entry shows the
      target title as an OSC 8 link with its `$ curl <url>` command beneath. Labels are `prev post:`, `next post:` and
@@ -101,7 +104,7 @@ the TXT files from the already-rendered pages.
    - Operates on HTML structure, so Nunjucks-expanded content (loops, entities such as `&mdash;`, `</br>`) just works.
    - Soft breaks collapse to spaces, as in HTML.
    - Text nodes are stripped of C0/C1 control characters including ESC, so content cannot inject escape sequences.
-   - Output ends with an SGR reset and a trailing newline.
+   - Output ends with an SGR reset (emitted by `base.txt.liquid`) and a trailing newline.
    - `$ curl <url>` lines are never wrapped, so they stay copy-pasteable and may exceed the width.
    - Curl hints are limited to same-site links inside list items. Prose links stay OSC 8 only, to keep paragraphs
      readable.
@@ -118,26 +121,27 @@ The plain (no-ANSI) variant is deferred, but the design supports it:
   `index.plain.txt`, selected by e.g. `RewriteCond %{QUERY_STRING} (^|&)plain(&|$)`. See `docs/apache.md`.
 - Link presentation is a style concern, so it can change per variant if OSC 8 alone proves too lossy.
 
-## Apache contract (see `docs/apache.md`)
+## Apache contract
 
-- Selection: rewrite on `HTTP_USER_AGENT ^curl/` (optionally also an `Accept` header lacking `text/html`), mapping
-  `.../` and `.../index.html` to the sibling `index.txt`.
-- Headers: `AddType "text/plain; charset=UTF-8" .txt` and `Header append Vary User-Agent`. `Vary` is required because the
-  site sits behind a CDN proxy; without it a cache could serve the wrong variant.
-- Deploy: `deploy:*` uses `scp -r _site/*`, which skips dotfiles, so any `.htaccess` must be installed separately.
-- Dev: `eleventy --serve` cannot switch on User-Agent; request `/index.txt` directly.
+The server rules live in [apache.md](./apache.md) (selection by `curl` User-Agent, `text/plain; charset=UTF-8`,
+`Vary: User-Agent`, dotfile caveat for `scp` deploys, and how to test). The only contract this repository guarantees is
+that every `<path>/index.html` has a sibling `<path>/index.txt`.
 
 ## Verification
 
-- **Unit tests** (`node --test`, golden strings): headings, inline styles, nested lists, blockquotes, tables, code
-  blocks, entities, OSC 8 well-formedness, control character stripping, wrapping with OSC 8 and SGR present.
-- **Build smoke test**:
+- **Unit tests** (`test/txt.test.js`, golden strings): headings, inline styles, nested lists, same-site curl hints,
+  blockquotes, tables, code blocks, entities, OSC 8 links, unsafe links, control character stripping, wrapping with
+  OSC 8 and SGR present.
+- **Build smoke test** (`test/build.test.js`, builds the real site into a temp directory with a test subdomain; works
+  for any number of posts):
   - every `index.html` has an `index.txt`;
-  - no HTML tags, no `&amp;`, no unclosed OSC 8 or SGR sequences;
-  - no visible line over 80 columns outside code blocks;
-  - `git.version` and the site domain are present.
-- **HTML regression**: hash `_site/**/*.html` before and after; hashes must match, except `blog/index.html`, which
-  changed on purpose (post list is now a Markdown list).
+  - no HTML tags or entities, no unbalanced OSC 8 or SGR sequences;
+  - no visible line over 80 columns, except code blocks and `$ curl <url>` lines;
+  - the banner title links home with the subdomain prefix, and the version line is present;
+  - the blog index has a link and curl command for every post, and each post has prev/next/all-posts navigation
+    (dimmed placeholder when there is no neighbour).
+- **HTML regression** (manual, before merging changes to shared templates): hash `_site/**/*.html` before and after;
+  hashes must match.
 - **Manual**: `curl -A curl/8 <dev url> | less -R` in a real terminal.
 
 ## Rollout order
@@ -158,8 +162,15 @@ Deviations from the original plan:
   layouts, and Nunjucks escaping cannot be disabled for one template.
 - `item.content` is `item.templateContent` in Eleventy 3; it works from the paginated template without ordering issues.
 - `variant` has no `linkMode`; link presentation lives in the style object.
-- Blog index: the post list is now a Markdown list (`src/blog/index.md`), so both outputs render one post per line.
+- Blog index: the post list is now a tight Markdown list (`src/blog/index.md`, loop uses `-%}` to avoid blank lines
+  between items), so both outputs render one post per line. This is the only HTML change.
 - Layout chrome in TXT omits the `email` line (the social links already include it).
+- Liquid reserves some words as literals (e.g. `empty`); pass include parameters under other names (`fallback`).
+- The smoke test is content-independent on purpose: it must keep passing as posts are added.
+- Minimum versions are the versions this was built and tested with. Dependencies use `^` ranges whose floors are the
+  installed versions (`htmlparser2` 12.0.0, `wrap-ansi` 10.0.2, `string-width` 9.0.0, `strip-ansi` 7.2.0), and
+  `engines.node` is `>=22`, the highest requirement in the tree (`string-width@9`). Lowering it means pinning older
+  majors of those packages.
 
 ## Open items
 
