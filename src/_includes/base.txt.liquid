@@ -1,0 +1,16 @@
+{% include "txt/banner.liquid" %}
+{% include "txt/nav-line.liquid", label: "home", path: "/" -%}
+{% include "txt/nav-line.liquid", label: "about", path: "/about/" -%}
+{% include "txt/nav-line.liquid", label: "résumé", path: "/resume/" -%}
+{% include "txt/nav-line.liquid", label: "blog", path: "/blog/" %}
+{{ "" | hr }}
+
+{{ content | strip }}
+
+{{ "" | hr }}
+
+{% for link in site.socialLinks -%}
+{{ link.name | append: ":" | padEnd: 11 }}{{ link.url | link: link.url }}
+{% endfor %}
+© {{ site.currentYear }} {{ site.author }}. All rights reserved.
+Version: {{ git.version }}{{ "" | reset }}

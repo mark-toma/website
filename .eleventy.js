@@ -1,6 +1,9 @@
 import featherIcons from 'feather-icons';
+import txtPlugin from './lib/txt/index.js';
 
 export default function(eleventyConfig) {
+  eleventyConfig.addPlugin(txtPlugin, { width: 80 });
+
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");

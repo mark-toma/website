@@ -1,0 +1,6 @@
+{%- assign home = "/" | absUrl: site -%}
+{%- assign prefix = "" -%}
+{%- if site.subdomain and site.subdomain != "" -%}{%- assign prefix = site.subdomain | append: "." -%}{%- endif %}
+  ▖▄ ▄  ▄█▄▄▄    {{ entry.page.data.title }}
+  █ █ █  █       
+  █ █ █  ▜▄▄▄    {{ site.siteTitle | underline | bold | prepend: prefix | append: site.siteTitleSuffix | link: home }}
